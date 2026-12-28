@@ -873,13 +873,6 @@ html, body {
       <button class="tab" type="button" role="tab" id="bb-tab-4" aria-controls="bb-panel-4" aria-selected="false" tabindex="-1">Cosa include</button>
     </div>
 
-    <div class="tabs2" role="tablist" aria-label="Scopri di più">
-      <button class="tab" type="button" role="tab" id="bb-tab-5" aria-controls="bb-panel-5" aria-selected="false" tabindex="-1">Chi sono</button>
-      <button class="tab" type="button" role="tab" id="bb-tab-6" aria-controls="bb-panel-6" aria-selected="false" tabindex="-1">La tua scheda</button>
-      <button class="tab" type="button" role="tab" id="bb-tab-7" aria-controls="bb-panel-7" aria-selected="false" tabindex="-1">Domande</button>
-      <button class="tab" type="button" role="tab" id="bb-tab-8" aria-controls="bb-panel-8" aria-selected="false" tabindex="-1">Allenamento 1:1</button>
-    </div>
-
     <div class="panels">
 
       <!-- 1. Il metodo -->
@@ -975,6 +968,19 @@ html, body {
         </div>
       </div>
 
+
+
+
+    </div>
+
+    <div class="tabs2" role="tablist" aria-label="Scopri di più">
+      <button class="tab" type="button" role="tab" id="bb-tab-5" aria-controls="bb-panel-5" aria-selected="false" tabindex="-1">Chi sono</button>
+      <button class="tab" type="button" role="tab" id="bb-tab-6" aria-controls="bb-panel-6" aria-selected="false" tabindex="-1">La tua scheda</button>
+      <button class="tab" type="button" role="tab" id="bb-tab-7" aria-controls="bb-panel-7" aria-selected="false" tabindex="-1">Domande</button>
+      <button class="tab" type="button" role="tab" id="bb-tab-8" aria-controls="bb-panel-8" aria-selected="false" tabindex="-1">Allenamento 1:1</button>
+    </div>
+
+    <div class="panels panels2">
       <!-- 5. Chi sono -->
       <div class="panel" id="bb-panel-5" role="tabpanel" aria-labelledby="bb-tab-5" hidden>
 <div class="bbx-p" style=" display: flex; flex-direction: column; gap: 18px">
@@ -1060,9 +1066,6 @@ html, body {
 </div>
       </div>
 
-
-
-
     </div>
   </div>
 </section>
@@ -1074,7 +1077,7 @@ html, body {
 .bb .tabs2::-webkit-scrollbar{display:none}
 .bb .tabs2 .tab{flex:0 0 auto;grid-column:auto!important;scroll-snap-align:start;min-height:54px;padding:0 22px;font-size:15.5px;white-space:nowrap;background:#FFFFFF;border:1.5px solid rgba(110,27,51,.25);box-shadow:0 8px 20px rgba(74,15,32,.08)}
 .bb .tabs2 .tab[aria-selected="true"]{border-color:transparent}
-@media (min-width:700px){.bb .tabs2{justify-content:center;margin:18px 0 0;padding:6px 0 14px}}
+.bb .tabs2{margin-top:44px}.bb .panels2{margin-top:20px}@media (min-width:700px){.bb .tabs2{justify-content:center;margin:48px 0 0;padding:6px 0 14px}}
 .bb .kicker{flex-wrap:nowrap!important;gap:10px!important}.bb .kicker .kick-name{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(68px,18.5vw,168px);line-height:.88;text-align:left;text-shadow:0 6px 24px rgba(0,0,0,.25)}.bb .kicker .peach{width:clamp(92px,25vw,190px)!important;margin-top:0!important}
 .bb .bbx-p{max-width:760px;margin:0 auto}
 .bb .bbx-q:focus-visible{outline:3px solid #C2416B;outline-offset:2px}
