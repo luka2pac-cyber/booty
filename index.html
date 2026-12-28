@@ -980,9 +980,9 @@ html, body {
 <style>
 .bb .bbu{margin-top:48px;max-width:760px;margin-left:auto;margin-right:auto}
 .bb .bbu-k{font-size:12px;font-weight:800;letter-spacing:2px;color:#8C5A69;margin-bottom:10px}
-.bb .bbu-nav{display:flex;gap:22px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid #E3C3CD;scrollbar-width:none}
+.bb .bbu-nav{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;box-shadow:inset 0 -1px 0 #E3C3CD;scrollbar-width:none}
 .bb .bbu-nav::-webkit-scrollbar{display:none}
-.bb .bbu-t{flex:0 0 auto;appearance:none;-webkit-appearance:none;padding:12px 0;margin:0 0 -1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;cursor:pointer;font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;color:#8C5A69;white-space:nowrap;box-shadow:none}
+.bb .bbu-t{flex:0 0 auto;appearance:none;-webkit-appearance:none;padding:12px 0;margin:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;cursor:pointer;font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;color:#8C5A69;white-space:nowrap;box-shadow:none}
 .bb .bbu-t.on{color:#6E1B33;font-weight:800;border-bottom-color:#6E1B33}
 .bb .bbu-t:focus-visible{outline:3px solid #C2416B;outline-offset:2px}
 .bb .bbu-p{padding-top:22px}
@@ -1113,6 +1113,48 @@ for(var i=0;i<t.length;i++)t[i].addEventListener('click',function(){for(var k=0;
 </section>
 </div>
 
+<style>
+/* Quattro tasti, due sopra e due sotto: solo scritte, la riga sottile scorre da un tasto all'altro, il testo cambia anche con il dito */
+.bb.pill-on .tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;width:auto;max-width:760px;padding:0;background:transparent;border-radius:0;box-shadow:none}
+@media (max-width:600px){.bb.pill-on .tabs{grid-template-columns:1fr 1fr;gap:6px 24px}}
+.bb .tabs .tab-pill{display:none}
+.bb.pill-on .tabs .tab-pill{display:block;position:absolute;top:0;left:0;box-sizing:border-box;border-bottom:2px solid #6E1B33;pointer-events:none;will-change:transform}
+.bb.pill-on .tabs .tab-pill.go{transition:transform .38s cubic-bezier(.3,.8,.3,1),width .38s cubic-bezier(.3,.8,.3,1)}
+.bb.pill-on .tab{position:relative;z-index:1;min-height:52px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:inset 0 -1px 0 #E3C3CD;color:#8C5A69;font-size:16px;font-weight:600;white-space:nowrap}
+.bb.pill-on .tab::before{display:none}
+.bb.pill-on .tab:hover{background:transparent}
+@media (hover:hover){.bb.pill-on .tab:hover{color:#6E1B33}}
+@media (hover:none){.bb.pill-on .tab[aria-selected="false"]:hover{color:#8C5A69}}
+.bb.pill-on .tab[aria-selected="true"],.bb.pill-on .tab[aria-selected="true"]:hover{background:transparent;color:#6E1B33;font-weight:800}
+.bb.pill-on #bb-scopri{overflow-x:clip}
+.bb.pill-on .panel.show.da-destra{animation:bbdestra .36s ease-out}
+.bb.pill-on .panel.show.da-sinistra{animation:bbsinistra .36s ease-out}
+@keyframes bbdestra{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes bbsinistra{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bb.pill-on .tabs .tab-pill.go{transition:none}.bb.pill-on .panel.show.da-destra,.bb.pill-on .panel.show.da-sinistra{animation:none}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById('bb-root');if(!root)return;
+  var bar=root.querySelector('.tabs'),box=root.querySelector('.panels');if(!bar||!box||!window.MutationObserver)return;
+  var t=bar.querySelectorAll('.tab'),now=0;
+  var pill=document.createElement('span');pill.className='tab-pill';pill.setAttribute('aria-hidden','true');bar.appendChild(pill);
+  function sel(){for(var i=0;i<t.length;i++)if(t[i].getAttribute('aria-selected')==='true')return i;return 0}
+  function place(go){var b=t[sel()];if(!b.offsetWidth)return;pill.className='tab-pill'+(go?' go':'');pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px';pill.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)'}
+  root.className+=' pill-on';now=sel();place(false);
+  new MutationObserver(function(){var i=sel();if(i===now)return;
+    var p=document.getElementById(t[i].getAttribute('aria-controls'));
+    if(p){p.classList.remove('da-destra','da-sinistra');p.classList.add(i>now?'da-destra':'da-sinistra')}
+    now=i;place(true)}).observe(bar,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  if(window.ResizeObserver)new ResizeObserver(function(){place(false)}).observe(bar);
+  window.addEventListener('resize',function(){place(false)});
+  var x=null,y=0;
+  box.addEventListener('touchstart',function(e){if(e.touches.length!==1){x=null;return}x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+  box.addEventListener('touchcancel',function(){x=null},{passive:true});
+  box.addEventListener('touchend',function(e){if(x===null)return;var c=e.changedTouches[0],dx=c.clientX-x,dy=c.clientY-y;x=null;
+    if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;var n=sel()+(dx<0?1:-1);if(n>=0&&n<t.length)t[n].click()},{passive:true});
+})();
+</script>
 <section class="area" id="s-login">
   <div class="wrap">
     <div class="sechead">
