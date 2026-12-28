@@ -1116,16 +1116,16 @@ for(var i=0;i<t.length;i++)t[i].addEventListener('click',function(){for(var k=0;
 <style>
 /* Quattro tasti, due sopra e due sotto: solo scritte, la riga sottile scorre da un tasto all'altro, il testo cambia anche con il dito */
 .bb.pill-on .tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;width:auto;max-width:760px;padding:0;background:transparent;border-radius:0;box-shadow:none}
-@media (max-width:600px){.bb.pill-on .tabs{grid-template-columns:1fr 1fr;gap:6px 24px}}
+@media (max-width:600px){.bb.pill-on .tabs{grid-template-columns:1fr 1fr;gap:4px 16px}}
 .bb .tabs .tab-pill{display:none}
 .bb.pill-on .tabs .tab-pill{display:block;position:absolute;top:0;left:0;box-sizing:border-box;border-bottom:2px solid #6E1B33;pointer-events:none;will-change:transform}
 .bb.pill-on .tabs .tab-pill.go{transition:transform .38s cubic-bezier(.3,.8,.3,1),width .38s cubic-bezier(.3,.8,.3,1)}
-.bb.pill-on .tab{position:relative;z-index:1;min-height:52px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:inset 0 -1px 0 #E3C3CD;color:#8C5A69;font-size:16px;font-weight:600;white-space:nowrap}
+.bb.pill-on .tab{position:relative;z-index:1;min-height:50px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#8C5A69;font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;letter-spacing:0;white-space:nowrap}
 .bb.pill-on .tab::before{display:none}
 .bb.pill-on .tab:hover{background:transparent}
 @media (hover:hover){.bb.pill-on .tab:hover{color:#6E1B33}}
 @media (hover:none){.bb.pill-on .tab[aria-selected="false"]:hover{color:#8C5A69}}
-.bb.pill-on .tab[aria-selected="true"],.bb.pill-on .tab[aria-selected="true"]:hover{background:transparent;color:#6E1B33;font-weight:800}
+.bb.pill-on .tab[aria-selected="true"],.bb.pill-on .tab[aria-selected="true"]:hover{background:transparent;color:#6E1B33}
 .bb.pill-on #bb-scopri{overflow-x:clip}
 .bb.pill-on .panel.show.da-destra{animation:bbdestra .36s ease-out}
 .bb.pill-on .panel.show.da-sinistra{animation:bbsinistra .36s ease-out}
@@ -1140,14 +1140,16 @@ for(var i=0;i<t.length;i++)t[i].addEventListener('click',function(){for(var k=0;
   var t=bar.querySelectorAll('.tab'),now=0;
   var pill=document.createElement('span');pill.className='tab-pill';pill.setAttribute('aria-hidden','true');bar.appendChild(pill);
   function sel(){for(var i=0;i<t.length;i++)if(t[i].getAttribute('aria-selected')==='true')return i;return 0}
-  function place(go){var b=t[sel()];if(!b.offsetWidth)return;pill.className='tab-pill'+(go?' go':'');pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px';pill.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)'}
+  function place(go){var b=t[sel()];if(!b.offsetWidth)return;pill.className='tab-pill'+(go?' go':'');var g=document.createRange();g.selectNodeContents(b);var w=g.getBoundingClientRect().width,h=b.offsetHeight-5;pill.style.width=w+'px';pill.style.height=h+'px';pill.style.transform='translate('+(b.offsetLeft+(b.offsetWidth-w)/2)+'px,'+b.offsetTop+'px)'}
   root.className+=' pill-on';now=sel();place(false);
-  new MutationObserver(function(){var i=sel();if(i===now)return;
+  new MutationObserver(function(){var i=sel();if(i===now){place(false);return}
     var p=document.getElementById(t[i].getAttribute('aria-controls'));
     if(p){p.classList.remove('da-destra','da-sinistra');p.classList.add(i>now?'da-destra':'da-sinistra')}
-    now=i;place(true)}).observe(bar,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+    now=i;place(true)}).observe(bar,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-selected']});
   if(window.ResizeObserver)new ResizeObserver(function(){place(false)}).observe(bar);
   window.addEventListener('resize',function(){place(false)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(false)});
+  if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){place(false)});
   var x=null,y=0;
   box.addEventListener('touchstart',function(e){if(e.touches.length!==1){x=null;return}x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
   box.addEventListener('touchcancel',function(){x=null},{passive:true});
