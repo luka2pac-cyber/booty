@@ -974,16 +974,9 @@ html, body {
 
     </div>
 
-    <div class="tabs2" role="tablist" aria-label="Scopri di più">
-      <button class="tab" type="button" role="tab" id="bb-tab-5" aria-controls="bb-panel-5" aria-selected="false" tabindex="-1">Chi sono</button>
-      <button class="tab" type="button" role="tab" id="bb-tab-6" aria-controls="bb-panel-6" aria-selected="false" tabindex="-1">La tua scheda</button>
-      <button class="tab" type="button" role="tab" id="bb-tab-7" aria-controls="bb-panel-7" aria-selected="false" tabindex="-1">Domande</button>
-      <button class="tab" type="button" role="tab" id="bb-tab-8" aria-controls="bb-panel-8" aria-selected="false" tabindex="-1">Allenamento 1:1</button>
-    </div>
-
-    <div class="panels panels2">
-      <!-- 5. Chi sono -->
-      <div class="panel" id="bb-panel-5" role="tabpanel" aria-labelledby="bb-tab-5" hidden>
+    <div class="bbm a" id="bb-more" aria-label="Scopri di più">
+      <button class="bbm-b" type="button" id="bb-tab-5" aria-controls="bb-panel-5" aria-expanded="false"><span class="bbm-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></span><span class="bbm-t"><b>Chi sono</b><small>La mia storia e le gare</small></span><span class="bbm-p" aria-hidden="true"></span></button>
+      <div class="bbm-c" id="bb-panel-5" role="region" aria-labelledby="bb-tab-5" hidden>
 <div class="bbx-p" style=" display: flex; flex-direction: column; gap: 18px">
 <div style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #8C5A69">CHI SONO</div>
 <div style="display: flex; gap: 16px; align-items: center">
@@ -1006,9 +999,8 @@ html, body {
 </div>
 </div>
       </div>
-
-      <!-- 6. La tua scheda -->
-      <div class="panel" id="bb-panel-6" role="tabpanel" aria-labelledby="bb-tab-6" hidden>
+      <button class="bbm-b" type="button" id="bb-tab-6" aria-controls="bb-panel-6" aria-expanded="false"><span class="bbm-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg></span><span class="bbm-t"><b>La tua scheda</b><small>Cosa ricevi</small></span><span class="bbm-p" aria-hidden="true"></span></button>
+      <div class="bbm-c" id="bb-panel-6" role="region" aria-labelledby="bb-tab-6" hidden>
 <div class="bbx-p" style=" display: flex; flex-direction: column; gap: 18px">
 <div style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #8C5A69">ECCO COSA RICEVERAI</div><h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 34px; line-height: 1.1; color: #3A121F">La tua scheda, pensata solo per te</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #8C5A69">Esercizi scelti per te, serie e ripetizioni chiare, tecniche spiegate e un'immagine per ogni esercizio.</p>
@@ -1020,9 +1012,8 @@ html, body {
 <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span style="background: #FFFFFF; color: #6E1B33; font-weight: 800; font-size: 14px; padding: 12px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(74,15,32,.25)">La tua sarà su misura</span></div>
 </div></div>
       </div>
-
-      <!-- 7. Domande -->
-      <div class="panel" id="bb-panel-7" role="tabpanel" aria-labelledby="bb-tab-7" hidden>
+      <button class="bbm-b" type="button" id="bb-tab-7" aria-controls="bb-panel-7" aria-expanded="false"><span class="bbm-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M10 9a2 2 0 1 1 2.700 1.900c-.5.200-.7.500-.7 1.100M12 13.800v.1"/></svg></span><span class="bbm-t"><b>Domande</b><small>Le risposte ai dubbi</small></span><span class="bbm-p" aria-hidden="true"></span></button>
+      <div class="bbm-c" id="bb-panel-7" role="region" aria-labelledby="bb-tab-7" hidden>
 <div class="bbx-p" style=" display: flex; flex-direction: column; gap: 16px">
 <div style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #8C5A69">DOMANDE FREQUENTI</div><h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 34px; line-height: 1.1; color: #3A121F">Hai qualche dubbio?</h2>
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -1053,9 +1044,8 @@ html, body {
 
 </div></div>
       </div>
-
-      <!-- 8. Allenamento 1:1 -->
-      <div class="panel" id="bb-panel-8" role="tabpanel" aria-labelledby="bb-tab-8" hidden>
+      <button class="bbm-b" type="button" id="bb-tab-8" aria-controls="bb-panel-8" aria-expanded="false"><span class="bbm-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span><span class="bbm-t"><b>Allenamento 1:1</b><small>Prenota una sessione</small></span><span class="bbm-p" aria-hidden="true"></span></button>
+      <div class="bbm-c" id="bb-panel-8" role="region" aria-labelledby="bb-tab-8" hidden>
 <div class="bbx-p" style=" display: flex; flex-direction: column; gap: 16px">
 <div style="font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #8C5A69">ALLENAMENTO 1:1</div>
 <h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 32px; line-height: 1.1; color: #3A121F">Ci alleniamo insieme?</h2>
@@ -1063,7 +1053,6 @@ html, body {
 <a href="https://luka2pac-cyber.github.io/booty/prenota.html" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 999px; background: #6E1B33; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Prenota allenamento 1:1</a>
 </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -1071,11 +1060,19 @@ html, body {
 
 <!-- ===== NUOVI PULSANTI (Chi sono, La tua scheda, Domande, Allenamento 1:1): stili e domande ===== -->
 <style>
-.bb .tabs2{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;margin:16px -20px 0;padding:6px 20px 14px;scrollbar-width:none}
-.bb .tabs2::-webkit-scrollbar{display:none}
-.bb .tabs2 .tab{flex:0 0 auto;grid-column:auto!important;scroll-snap-align:start;min-height:54px;padding:0 22px;font-size:15.5px;white-space:nowrap;background:#FFFFFF;border:1.5px solid rgba(110,27,51,.25);box-shadow:0 8px 20px rgba(74,15,32,.08)}
-.bb .tabs2 .tab[aria-selected="true"]{border-color:transparent}
-.bb .tabs2{margin-top:44px}.bb .panels2{margin-top:20px}@media (min-width:700px){.bb .tabs2{justify-content:center;margin:48px 0 0;padding:6px 0 14px}}
+/* Chi sono, La tua scheda, Domande, Allenamento 1:1: si aprono sul posto, il resto della pagina resta */
+.bb .bbm{margin:44px auto 0;max-width:760px;display:grid;gap:12px}
+.bb .bbm-b{appearance:none;-webkit-appearance:none;font-family:'Manrope',sans-serif;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;text-align:left;white-space:normal;transition:background-color .2s,color .2s}
+.bb .bbm-b:focus-visible{outline:3px solid #C2416B;outline-offset:3px}
+.bb .bbm-c[hidden]{display:none!important}.bb .bbm-c{padding:10px 0 18px;animation:bbfade .35s ease-out}
+.bb .bbm-i svg{width:24px;height:24px;display:block}.bb .bbm-t b{display:block}
+@media (prefers-reduced-motion:reduce){.bb .bbm-c{animation:none}}
+/* A righe */
+.bb .bbm.a .bbm-b{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 16px;border:1.5px solid #F0D6DD;border-radius:20px;background:#fff;color:#3A121F;box-shadow:0 8px 22px rgba(74,15,32,.07)}
+.bb .bbm.a .bbm-i{flex:none;width:48px;height:48px;border-radius:50%;background:#F7E6E1;color:#6E1B33;display:grid;place-items:center}
+.bb .bbm.a .bbm-t{flex:1}.bb .bbm.a .bbm-t b{font-family:'DM Serif Display',serif;font-weight:400;font-size:22px;line-height:1.15;color:#6E1B33}.bb .bbm.a .bbm-t small{font-size:14px;color:#8C5A69}
+.bb .bbm.a .bbm-p{flex:none;width:30px;height:30px;position:relative}.bb .bbm.a .bbm-p::before,.bb .bbm.a .bbm-p::after{content:"";position:absolute;left:7px;top:14px;width:16px;height:2px;border-radius:2px;background:#6E1B33;transition:transform .25s}.bb .bbm.a .bbm-p::after{transform:rotate(90deg)}
+.bb .bbm.a [aria-expanded="true"]{background:#6E1B33;border-color:#6E1B33}.bb .bbm.a [aria-expanded="true"] .bbm-t b{color:#fff}.bb .bbm.a [aria-expanded="true"] .bbm-t small{color:#F7E6E1}.bb .bbm.a [aria-expanded="true"] .bbm-p::before,.bb .bbm.a [aria-expanded="true"] .bbm-p::after{background:#fff;transform:none}
 .bb .kicker{flex-wrap:nowrap!important;gap:10px!important}.bb .kicker .kick-name{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(68px,18.5vw,168px);line-height:.88;text-align:left;text-shadow:0 6px 24px rgba(0,0,0,.25)}.bb .kicker .peach{width:clamp(92px,25vw,190px)!important;margin-top:0!important}
 .bb .bbx-p{max-width:760px;margin:0 auto}
 .bb .bbx-q:focus-visible{outline:3px solid #C2416B;outline-offset:2px}
@@ -1089,6 +1086,14 @@ html, body {
     for(var r=0;r<qs.length;r++){ qs[r].setAttribute('aria-expanded','false'); qs[r].nextElementSibling.setAttribute('hidden',''); qs[r].querySelector('.bbx-ic').textContent='+'; }
     if(!open){ this.setAttribute('aria-expanded','true'); this.nextElementSibling.removeAttribute('hidden'); this.querySelector('.bbx-ic').textContent='–'; }
   }); }
+})();
+</script>
+<script>
+(function(){
+  /* un tocco apre, un altro chiude; i pulsanti in alto non vengono toccati e il pulsante premuto resta fermo sotto il dito */
+  var box=document.getElementById('bb-more');if(!box)return;var b=box.querySelectorAll('.bbm-b');
+  function set(x,on){x.setAttribute('aria-expanded',on?'true':'false');var c=document.getElementById(x.getAttribute('aria-controls'));if(on)c.removeAttribute('hidden');else c.setAttribute('hidden','')}
+  for(var i=0;i<b.length;i++)b[i].addEventListener('click',function(){var open=this.getAttribute('aria-expanded')==='true',y=this.getBoundingClientRect().top;for(var k=0;k<b.length;k++)set(b[k],false);if(!open)set(this,true);window.scrollBy(0,this.getBoundingClientRect().top-y)});
 })();
 </script>
 <div class="finale" style="background:#4A0F20 !important;background-color:#4A0F20 !important">
