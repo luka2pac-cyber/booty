@@ -67,7 +67,7 @@ const EMAILJS_OK = EMAILJS_PUBLIC_KEY !== "INSERISCI_PUBLIC_KEY";
 </script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('fonts.css');
 /* ══ RESET SCOPED ══ */
 #bb *,#bb *::before,#bb *::after{
   box-sizing:border-box!important;margin:0!important;padding:0!important;
@@ -436,12 +436,11 @@ html, body {
      Novita' v9: i 4 blocchi di contenuto (metodo, come funziona, 8 settimane,
      cosa include) sono dietro 4 pulsanti: si legge solo cio' che si sceglie.
      Senza JavaScript tutti i blocchi restano visibili. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="fonts.css">
 <!-- Icone Font Awesome (solo le due parti necessarie per il marchio WhatsApp).
      Se il tema carica gia Font Awesome, queste due righe si possono togliere. -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
+
+
 <style>
 /* Tre soli colori: cipria (sfondo), bordeaux (accenti e testo), bianco (riquadri).
    Le altre tonalita' sono schiarimenti o scurimenti del bordeaux. */
@@ -873,7 +872,7 @@ html, body {
       <button class="btn btn-light" type="button" id="btn-public-quiz">Compila il questionario</button>
       <a class="btn btn-clear btn-wa" href="https://wa.me/393668727005" target="_blank" rel="noopener" aria-label="Scrivimi su WhatsApp" title="Scrivimi su WhatsApp"><i class="fab fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
     </div>
-    <p class="who">Alessia Taglioni, personal trainer — ASD Sport Fit, Gorizia</p>
+    <p class="who">Alessia Taglioni, personal trainer</p>
   </div>
 </section>
 
@@ -1196,7 +1195,7 @@ for(var i=0;i<t.length;i++)t[i].addEventListener('click',function(){for(var k=0;
 
 <footer class="foot">
   <div class="wrap">
-    <span>ASD Sport Fit — Corso Italia 187, Gorizia</span>
+    <span>Booty Builder by Alessia Taglioni · <a href="privacy.html">Privacy</a></span>
     <a class="js-goto-login" href="#s-login">Area personale</a>
   </div>
 </footer>
@@ -1409,7 +1408,7 @@ for(var i=0;i<t.length;i++)t[i].addEventListener('click',function(){for(var k=0;
     ['#btn-public-quiz', 0, 'Fill in the questionnaire'],
     ['.hero .btn-wa', 0, 'Message me on WhatsApp', 'aria-label'],
     ['.hero .btn-wa', 0, 'Message me on WhatsApp', 'title'],
-    ['.hero .who', 0, 'Alessia Taglioni, personal trainer — ASD Sport Fit, Gorizia'],
+    ['.hero .who', 0, 'Alessia Taglioni, personal trainer'],
     ['.tabs', 0, 'Program sections', 'aria-label'],
     ['.tab', 0, 'The method'],
     ['.tab', 1, 'How it works'],
@@ -2308,6 +2307,12 @@ for(var i=0;i<t.length;i++)t[i].addEventListener('click',function(){for(var k=0;
           <select id="pq-src"><option value="">Seleziona...</option><option>📸 Instagram</option><option>👥 Passaparola</option><option>🔍 Google</option><option>💬 Altro</option></select>
         </div>
         <div class="field" style="margin:0!important"><label>Raccontami tutto — aspettative, timori, motivazioni, lavoro, famiglia...</label><textarea id="pq-note" placeholder="Più scrivi, meglio posso aiutarti!"></textarea></div>
+      </div></div>
+      <div class="card"><div class="cp">
+        <label for="pq-consenso" style="display:flex!important;gap:12px!important;align-items:flex-start!important;margin:0!important;cursor:pointer!important;text-transform:none!important;letter-spacing:0!important;font-size:.86rem!important;font-weight:600!important;line-height:1.6!important;color:var(--lbl)!important">
+          <input type="checkbox" id="pq-consenso" style="appearance:auto!important;-webkit-appearance:checkbox!important;width:22px!important;min-width:22px!important;height:22px!important;margin:2px 0 0!important;padding:0!important;accent-color:#e91e8c!important">
+          <span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener" style="color:var(--pk)!important;text-decoration:underline!important">informativa privacy</a> e acconsento al trattamento dei dati sulla mia salute (es. infortuni, allergie, misure) per creare il mio programma.</span>
+        </label>
       </div></div>
     </div>
 
@@ -4966,6 +4971,7 @@ document.addEventListener('click', function(e){
     if(pqS===3&&!pqData.split){toast('Seleziona la preferenza di split',true);return false;}
     if(pqS===4&&!pqData.lv){toast('Seleziona il tuo livello',true);return false;}
     if(pqS===4&&!pqData.amb){toast('Seleziona dove ti alleni',true);return false;}
+    if(pqS===7){var cs=document.getElementById('pq-consenso');if(!cs||!cs.checked){toast('Conferma il consenso privacy per inviare',true);return false;}}
     return true;
   }
 
@@ -5016,14 +5022,9 @@ document.addEventListener('click', function(e){
       dieta_spec:dietaSpecEl&&dietaSpecEl.value?dietaSpecEl.value.trim():'-',
       fonte:srcEl&&srcEl.value?srcEl.value:'-',
       note:noteEl&&noteEl.value?noteEl.value.trim():'-',
-      data:oggi
+      data:oggi,
+      consenso_privacy:'Sì, '+new Date().toLocaleString('it-IT')
     };
-
-    if(typeof db!=='undefined'&&db){
-      try{
-        await db.collection('questionariPubblici').add(Object.assign({},data,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));
-      }catch(e){console.warn('Firebase error',e);}
-    }
 
     if(EMAILJS_OK&&typeof emailjs!=='undefined'){
       try{
@@ -5042,7 +5043,7 @@ document.addEventListener('click', function(e){
           frequenza:data.frequenza+(data.durata&&data.durata!='-'?' | '+data.durata:''),
           infortuni:data.infortuni+(data.allergie&&data.allergie!=='Nessuna'?' | Allergie: '+data.allergie:''),
           fonte:data.fonte,
-          note:'Dieta: '+data.dieta+' | Pasti: '+data.pasti+'/giorno'+(data.dieta_spec&&data.dieta_spec!='-'?' | '+data.dieta_spec:'')+(data.note&&data.note!='-'?' | '+data.note:''),
+          note:'Dieta: '+data.dieta+' | Pasti: '+data.pasti+'/giorno'+(data.dieta_spec&&data.dieta_spec!='-'?' | '+data.dieta_spec:'')+(data.note&&data.note!='-'?' | '+data.note:'')+' | Consenso privacy (dati salute): '+data.consenso_privacy,
           data:data.data
         });
         toast('✅ Questionario inviato ad Alessia!');
@@ -5068,6 +5069,7 @@ document.addEventListener('click', function(e){
     var bpq=document.getElementById('btn-public-quiz');
     if(bpq)bpq.addEventListener('click',function(){
       pqS=0;
+      var cs0=document.getElementById('pq-consenso');if(cs0)cs0.checked=false;
       pqData={obj:'',lv:'',amb:'',freq:'',durata:'',split:'',dieta:'',pasti:'',inj:'no'};
       pqRender();
       screen('s-public-quiz');
